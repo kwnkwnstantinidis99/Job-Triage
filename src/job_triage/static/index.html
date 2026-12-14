@@ -111,7 +111,7 @@ h2{font-family:var(--display);font-size:22px;margin:0 0 4px;letter-spacing:-.01e
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">Copenhagen · 10 Oct 2026 · scored against your CV v2</div>
+    <div class="eyebrow">Scored against your CV</div>
     <h1>Job Triage</h1>
     <p class="lede" id="lede"></p>
   </header>
@@ -123,7 +123,7 @@ h2{font-family:var(--display);font-size:22px;margin:0 0 4px;letter-spacing:-.01e
     </div>
     <div class="ctl">
       <label>Presets</label>
-      <div class="presets"><button class="chip" data-p="40" aria-pressed="true">40 working</button><button class="chip" data-p="50" aria-pressed="false">50 strict</button><button class="chip" data-p="75" aria-pressed="false">75 video bar</button></div>
+      <div class="presets"><button class="chip" data-p="40" aria-pressed="true">40 working</button><button class="chip" data-p="50" aria-pressed="false">50 strict</button><button class="chip" data-p="75" aria-pressed="false">75 high</button></div>
     </div>
     <button class="run" id="run">Run triage</button>
     <p class="hint" id="hint"></p>
@@ -155,44 +155,17 @@ h2{font-family:var(--display);font-size:22px;margin:0 0 4px;letter-spacing:-.01e
     <div id="rows"></div>
   </section>
 
-  <p class="foot">Scores are my estimate from your CV, not a recruiter's. Roles tagged "title only" were scored from the posting title and need a read before you act. LinkedIn is not searched directly yet: it needs a sign-in. Roles tagged LI link to LinkedIn postings found through csrjobs.club. Danish is counted as basic, per the CV.</p>
+  <p class="foot">Scores are keyword-based estimates, not a recruiter's view. Roles tagged "title only" were scored from the posting title and need a read before you act.</p>
 </div>
 
 <script>
 (function(){
-var JOBS=[
- {t:"Product Sustainability Assessment Specialist",c:"Coloplast",src:"LI",u:"https://www.linkedin.com/jobs/view/4477145927",s:[26,4,20,0],full:1,n:"Master, SimaPro and ISO 14040 match, and English is enough. It asks for 3+ years hands-on LCA; the CV has the BEng thesis only."},
- {t:"Analyst (Student Assistant), Growth Markets Funds",c:"Copenhagen Infrastructure Partners",src:"IN",u:"https://to.indeed.com/aas2c8q2kxdb",s:[22,8,15,0],full:0,n:"Energy investment content fits Enectrify and Thor. Student assistant role, so check eligibility after graduating."},
- {t:"Analyst, Corporate & Sustainability Advisory",c:"Danske Bank",src:"IN",u:"https://to.indeed.com/aakpjs4bpyh6",s:[20,12,3,5],full:1,n:"Wants an MSc in Finance or Economics and fluent Danish. The green bond thesis helps."},
- {t:"Associate Environmental Sustainability Engineer",c:"UL Solutions",src:"LI",u:"https://www.linkedin.com/jobs/view/4465253167",s:[18,10,10,2],full:1,n:"Asks for 2 to 4 years, with a building systems and LEED focus."},
- {t:"Student Assistant, ESG Finance",c:"Bavarian Nordic",src:"IN",u:"https://to.indeed.com/aasv7n6q92nn",s:[22,10,8,0],full:0,n:"ESG finance is on target. Student assistant role."},
- {t:"Student Assistant, Sustainability",c:"Scandinavian Tobacco Group",src:"IN",u:"https://to.indeed.com/aa6kdf6vm2yn",s:[18,10,10,0],full:0,n:"Part-time student role in Gentofte."},
- {t:"ESG projektleder",c:"Norlys",src:"JI",u:"https://www.job-karriere.dk/Norlys/job/Silkeborg-ESG-projektleder-8600/1446061933/",s:[25,8,3,0],full:0,n:"Leads sustainability reporting and CSRD work. Danish-language posting; Indeed lists it as temporary cover."},
- {t:"Procurement Sustainability Manager",c:"HEMPEL",src:"IN",u:"https://to.indeed.com/aanbwdn94w8k",s:[15,0,20,0],full:1,n:"Needs 5+ years in human rights and supplier due diligence."},
- {t:"LCA-konsulent til klima- og miljøvurderinger",c:"HOFOR",src:"LI",u:"https://www.linkedin.com/jobs/view/4476947347",s:[22,8,0,0],full:1,n:"Newly graduated candidates are welcome, but professional Danish is required. Interviews start 29 Oct."},
- {t:"Konsulent til Miljømæssige Bæredygtige Indkøb",c:"Københavns Kommune",src:"IN",u:"https://to.indeed.com/aa6g7rnwd7nr",s:[15,10,3,2],full:0,n:"Danish-language public sector role."},
- {t:"Senior Quantitative Analyst",c:"Ørsted",src:"IN",u:"https://to.indeed.com/aax64v62hqjr",s:[18,2,10,0],full:0,n:"Monte Carlo and Python fit, but the level is senior."},
- {t:"Life Cycle Assessment (LCA) Scientist",c:"Carbon Trail",src:"WF",u:"https://wellfound.com/jobs/4375565-life-cycle-assessment-lca-scientist",s:[14,0,10,1],full:1,n:"Wants 5+ years of LCA in fashion and retail."},
- {t:"Senior Data Engineer",c:"ZeroNorth",src:"IN",u:"https://to.indeed.com/aaqkpgv6jzs2",s:[8,2,10,0],full:0,n:"Engineering role, senior."},
- {t:"Procurement Analyst",c:"CBRE",src:"IN",u:"https://to.indeed.com/aasv92cm4yg2",s:[5,8,5,0],full:0,n:"Procurement, not sustainability."},
- {t:"Commercial Analyst, Digital Partners",c:"Pandora",src:"IN",u:"https://to.indeed.com/aabxhgs4nfnc",s:[4,8,5,0],full:0,n:"Commercial analytics, no sustainability link."},
- {t:"Head of Environmental Center of Competence",c:"Siemens Gamesa",src:"CS",u:"https://csrjobs.club/jobs/siemens-gamesa-head-of-environmental-center-of-competence-ymmq",s:[10,0,5,0],full:0,n:"Head-level role."},
- {t:"Senior Trader, Continental Europe & UK Power",c:"Ørsted",src:"IN",u:"https://to.indeed.com/aax29tjsxkhf",s:[10,1,4,0],full:0,n:"Trading desk, senior."},
- {t:"Technical Funding Consultant for the Green Energy Transition",c:"1st Mile (via KAR+CO)",src:"JI",u:"https://karplusco.com/jobopslag/job-144192/",s:[34,14,20,8],full:1,n:"MSc in energy systems, English only, hybrid in Lyngby. The ad lists EU Innovation Fund, GHG, LCA and energy modelling as advantages, and your CV has all four. Experience is stated as 'some years'. Applications are processed as they arrive."},
- {t:"PhD scholarship in Sustainable Finance, Climate Banking",c:"DTU Management",src:"JI",u:"https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/da/sites/CX_1/job/8162",s:[28,8,20,0],full:0,n:"A PhD, not a job. Close to your green bond thesis, so worth a read if research appeals."},
- {t:"Bæredygtighedsprojektkoordinator",c:"Bygma Gruppen",src:"JI",u:"https://jobs.bygma.dk/job/S%C3%B8borg-B%C3%A6redygtighedsprojektkoordinator-til-Bygma-Gruppen-2860/1370304155/",s:[20,10,3,0],full:0,n:"Sustainability data and projects in Søborg. Danish-language posting."},
- {t:"Klimaindsatser i byggeriet (LCA i byggeriet)",c:"Københavns Kommune",src:"JI",u:"https://candidate.hr-manager.net/ApplicationInit.aspx?cid=1518&ProjectId=216803&DepartmentId=23203&MediaId=5",s:[22,8,3,0],full:0,n:"Asks for LCA insight in construction. Danish-language posting."},
- {t:"Rådgiver med erfaring i værdikæder & ESG",c:"Etisk Handel Danmark",src:"JI",u:"https://www.jobindex.dk/jobannonce/h1701606/engageret-raadgiver-med-erfaring-i-vaerdikaeder-esg",s:[18,8,3,0],full:0,n:"Value chain and ESG advisory. Danish-language posting."},
- {t:"Studentermedhjælper til EPD Danmark",c:"Teknologisk Institut",src:"JI",u:"https://candidate.hr-manager.net/ApplicationInit.aspx?cid=1054&ProjectId=145189&DepartmentId=19075&MediaId=59",s:[20,10,3,0],full:0,n:"Includes LCA tasks, but it is a student job in Danish."},
- {t:"Bæredygtighedsleder til Anlæg & Byggeri",c:"Per Aarsleff",src:"JI",u:"https://candidate.hr-manager.net/ApplicationInit.aspx?cid=306&ProjectId=182828&DepartmentId=21675&MediaId=59",s:[15,3,3,0],full:0,n:"Lead role on construction sites. Danish-language posting."},
- {t:"Senior Manager, Markets & Offtake",c:"BeGreen",src:"JI",u:"https://www.jobindex.dk/jobannonce/h1700915/senior-manager-markets-offtake",s:[22,0,0,0],full:1,n:"PPA and offtake work close to your Thor study, but it needs 5+ years in Nordic power markets and fluent Danish."},
- {t:"Director til Renewable Energy",c:"Jyske Bank",src:"JI",u:"https://www.jobindex.dk/jobannonce/h1703712/director-til-renewable-energy",s:[15,0,3,0],full:0,n:"Director level."}
-];
+var JOBS=[]; // filled by the live scan (JT_setJobs)
 var MAX=[40,25,20,15], LABEL=["Skills","Level","Lang","Other"], LIVE=false, SIG="";
 JOBS.forEach(function(j){j.total=j.s.reduce(function(a,b){return a+b},0)});
 var ORDER=JOBS.slice().sort(function(a,b){return b.total-a.total});
 var ICO={LI:"LI",IN:"IN",JI:"JI"};
-// Called by the live-scan script: replaces the static snapshot with real scan results.
+// Called by the live-scan script: fills the page with real scan results.
 window.JT_setJobs=function(list){
   var seenU={}, arr=[];
   (list||[]).slice().sort(function(a,b){return (b.score||0)-(a.score||0)}).forEach(function(j){
@@ -242,13 +215,14 @@ function slItem(j){
   return li;
 }
 function emptyShort(){
-  shortEl.innerHTML='<li class="empty">Nothing is above the line at '+T+'. Lower the minimum score to see the closest roles.</li>';
+  shortEl.innerHTML='<li class="empty">'+(JOBS.length?'Nothing is above the line at '+T+'. Lower the minimum score to see the closest roles.':'Nothing to show yet.')+'</li>';
 }
 function hint(){
+  if(!JOBS.length){$("hint").textContent="";$("lede").textContent="No postings yet. Run a scan to fill this page.";return}
   var at75=JOBS.filter(function(j){return j.total>=75}).length, top=ORDER[0].total;
   var passing=JOBS.filter(function(j){return j.total>=T}).length;
   $("hint").innerHTML='At <b>'+T+'</b>, <b>'+passing+' of '+JOBS.length+'</b> pass. At 75, <b>'+at75+'</b> pass; the best score is <b>'+top+'</b>.';
-  $("lede").innerHTML=JOBS.length+(LIVE?' fresh postings from your latest scan':' postings (static snapshot, waiting for a scan)')+', each scored 0–100 against your CV. Postings you have already seen are left out. Anything under the line gets closed. '+(at75?'<b>'+at75+' of them reach the 75 bar</b>, so the line starts lower at 40 to show the runners-up.':'<b>None reach 75</b>, so the line starts lower.')+' Drag it and watch the funnel change.';
+  $("lede").innerHTML=JOBS.length+(LIVE?' fresh postings from your latest scan':' postings')+', each scored 0–100 against your CV. Postings you have already seen are left out. Anything under the line gets closed. '+(at75?'<b>'+at75+' of them reach the 75 bar</b>, so the line starts lower at 40 to show the runners-up.':'<b>None reach 75</b>, so the line starts lower.')+' Drag it and watch the funnel change.';
 }
 function renderRows(){
   rowsEl.innerHTML=ORDER.map(function(j){
@@ -276,7 +250,7 @@ function renderStatic(){
   if(keep.length>max){var m=document.createElement("div");m.className="card";m.style.width=w+"px";m.style.height="26px";m.innerHTML='<span class="t">+'+(keep.length-max)+' more in the shortlist</span>';place(m,(W-w)/2,LINE+22+max*34,1,1);stage.appendChild(m)}
   var g=document.createElement("div"); g.className="card fail"; g.style.width=cardW()+"px";
   g.innerHTML='<span class="ico">×</span><span class="t">'+closed+' postings closed<small>score under '+T+'</small></span><span class="sc"></span>';
-  place(g,12,HOLD-20,1,1); stage.appendChild(g);
+  place(g,12,HOLD-20,1,1); if(JOBS.length) stage.appendChild(g);
   hint(); renderRows();
 }
 
