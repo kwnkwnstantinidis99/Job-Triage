@@ -10,7 +10,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import linkedin, store
+from . import jobindex, linkedin, store
 from .config import data_dir, load_companies
 from .scoring import JOBISH_HREF, NAV_TEXT, RELEVANT, adjust_level, analyze_text, cv_active_terms, score
 
@@ -171,6 +171,28 @@ def enrich(ctx, jobs: list[dict], directory: Path, limit: int = 25, floor: int =
             page.close()
 
 
+def add_jobindex(result: dict) -> None:
+    """Add Jobindex postings with a relevant title, so that enrich() can read them like the others."""
+    print("Fetching Jobindex (RSS)...")
+    found, errors = jobindex.fetch_jobs()
+    have = {j["u"] for j in result["jobs"]}
+    matches = [j for j in found if RELEVANT.search(j["t"]) and j["u"] not in have]
+    for job in matches:
+        job["s"], job["score"] = score(job["t"])
+    result["jobs"] += matches
+    if errors and not found:
+        result["companies"]["Jobindex"] = {"ok": False, "error": errors[0], "url": jobindex.BASE}
+    else:
+        result["companies"]["Jobindex"] = {
+            "ok": True,
+            "links_seen": len(found),
+            "matches": len(matches),
+            "url": "https://www.jobindex.dk/jobsoegning",
+            "pages": jobindex.MAX_PAGES,
+            "sample": [j["t"] for j in found[:6]],
+        }
+
+
 def run(only: list[str] | None = None) -> dict:
     from playwright.sync_api import sync_playwright
 
@@ -216,6 +238,8 @@ def run(only: list[str] | None = None) -> dict:
                 }
                 result["jobs"] += found
             out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+        if jobindex.enabled() and (not only or "Jobindex" in only):
+            add_jobindex(result)
         enrich(ctx, result["jobs"], directory)
         browser.close()
 

@@ -23,6 +23,7 @@ career pages ──► scanner.py (Playwright) ──► scoring.py ──► sc
 | `store.py` | JSON persistence: seen URLs, pipeline companies, extra postings, merge logic. |
 | `server.py` | Standard-library HTTP server with Basic auth, JSON API and static UI. |
 | `linkedin.py` | Optional guest-search source, off by default (`JT_LINKEDIN=1`). |
+| `jobindex.py` | Optional Jobindex source via the RSS version of its search, off by default (`JT_JOBINDEX=1`). |
 | `config.py` | Data directory and company list (defaults + `companies.json` overrides). |
 
 Each posting gets four sub-scores that add up to its total: skills match (0-40), level (0-25), language (6-20) and a flat 10 for other.
@@ -42,6 +43,15 @@ cp examples/cv.example.txt data/cv.txt                    # or paste your CV in 
 job-triage            # starts the UI on http://127.0.0.1:8787 (password: JT_PASSWORD or data/.password)
 job-triage-scan       # run a scan from the command line (the UI button does the same)
 ```
+
+### Jobindex
+
+```bash
+JT_JOBINDEX=1 job-triage-scan Jobindex                                   # Jobindex only
+JT_JOBINDEX=1 JT_JOBINDEX_QUERIES="sustainability,ESG,LCA" job-triage    # UI, your own queries
+```
+
+It reads one feed page per query. Paginated search URLs are disallowed by Jobindex's robots.txt, so it does not request them.
 
 ## Development
 
